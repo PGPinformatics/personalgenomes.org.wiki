@@ -6,6 +6,7 @@
   * [Keeping Up-To-Date](#keeping-up-to-date)
   * [Branching](#branching)
     * [Staging](#staging)
+* [Updating Index](#updating-index)
 
 <!-- /MarkdownTOC -->
 
@@ -67,3 +68,8 @@ If you run into trouble with push to the remote repo, this may involve some not 
 #### Staging
 
 `git push origin local-name:remote-name`
+
+<a id="updating-index"></a>
+## Updating Index
+
+Add Assume Index Unchanged for CNAME and such

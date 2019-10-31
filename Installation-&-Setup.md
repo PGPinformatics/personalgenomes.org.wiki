@@ -1,14 +1,14 @@
-# GET Repo - Process
+# Installation & Setup
 
-This page is currently in progress and undergoing revision.
+These instructions are being adadpted from the GET Conference repo
 
 ## Setup
 
-1. Clone Repo & cd into repo dir
-`git clone https://github.com/pgpconference/pgpconference.git`
+Clone Repo & `cd` into repo dir:
+`git clone https://github.com/pgpglobal/PGPGlobal.git`
 
 If you want to give the folder a different local name:
-`git clone https://github.com/pgpconference/pgpconference.git staging-pgp`
+`git clone https://github.com/pgpglobal/PGPGlobal.git staging-pgp` (or any other desired name).
 
 ### Automated Setup
 
@@ -23,11 +23,12 @@ run setup.sh after cloning the repo `source setup.sh` or `. setup.sh`
 git remote add staging https://github.com/pgpglobal/staging.git
 git fetch staging
 ```
+
 2. Create and checkout local staging branch
   `git checkout -b staging`
-5. Tell staging to track Remote staging:gh-pages (note: you must currently be on the staging branch for this to work)
+3. Tell staging to track Remote staging:gh-pages (note: you must currently be on the staging branch for this to work)
   `gb -u staging/gh-pages`
-6. Optional: set `push.default` to always have staging push to staging:gh-pages.
+4. Optional: set `push.default` to always have staging push to staging:gh-pages.
 
 ```bash
 git config push.default upstream
