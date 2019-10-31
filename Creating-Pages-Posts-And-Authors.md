@@ -2,6 +2,7 @@
 
 <!-- MarkdownTOC -->
 
+* [Pages](#pages)
 * [Blog Posts](#blog-posts)
   * [Name & Location](#name--location)
   * [Metadata](#metadata)
@@ -9,6 +10,43 @@
 * [Authors](#authors)
 
 <!-- /MarkdownTOC -->
+
+Jekyll gives you the option of writing content in either Markdown or HTML.
+Markdown tends to allow for a simpler writing and editing process.
+HTML tends to allow for more control. Often you will need to use both, to achieve a desired result.
+
+If you're unfamiliar with Markdown, checkout this [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). If you're unfamiliar with HTML try poking around [HTML.com](https://html.com/) or [Tutorialspoint - HTML Tutorial](https://www.tutorialspoint.com/html/index.htm).
+
+<a id="pages"></a>
+## Pages
+
+Pages can be located anywhere in your site's root directory or a subdirectory, ex: `/2012/02/`. At the minimum, they should contain `layout` `title` and `class` fields in their [front matter](Front-Matter-(Metadata).md). They can also include a [permalink](https://jekyllrb.com/docs/permalinks/) or other custom attributes.
+
+Example 1 - Archive for 2012 page
+
+```yaml
+---
+layout: year
+permalink: /2012/
+redirect_from: "/2012"
+title: 2012
+year: 2012
+---
+
+<h1 class="archive-title">Archive for 2012</h1>
+```
+
+* `permalink` ensures that the url will be `https://personalgenomes.org/2012/` instead of `https://personalgenomes.org/2012/index.html`
+* `layout` means it will load `_layouts/year.html` and render the archive page based on that
+* `year` is a custom variable that is then accessed by `_layouts/year.html` in a for loop
+
+The beginning of the `_layouts/year.html` looks like this:
+
+```html
+{%- for post in site.posts -%}
+  {%- capture postyear -%} {{ post.date | date: '%Y' }} {%- endcapture -%}
+  {%- capture pageyear -%} {{ page.year }} {%- endcapture -%}
+```
 
 <a id="blog-posts"></a>
 ## Blog Posts
@@ -49,7 +87,10 @@ Notes:
 <a id="post-excerpts--read-more"></a>
 ### Post Excerpts & Read More
 
-If you have a long post (or even a medium-length) post, you should add an excerpt seperator `<!--more-->` to the post. This allows the main blog page to display the excerpt, instead of the full post. This saves load time and reader frustration.
+If you have a long post (or even a medium-length) post, you should
+add an excerpt seperator `<!--more-->` to the post. This allows
+the main blog page to display the excerpt, instead of the full post.
+This saves load time and reader frustration.
 
 You can pull the post excerpt elsewhere on the site via the `post.excerpt` tag. Example:
 
