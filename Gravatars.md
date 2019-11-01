@@ -1,5 +1,3 @@
-# Gravatars
-
 The Contributors box on the sidebar uses what's known as [Gravatar API](https://en.gravatar.com/site/implement/) (short for Global Avatar). This is a service that Automattic came up with that allows you to grab a user or author's most up-to-date avatar, instead of having to always update it manually.
 
 This requires the following elements:

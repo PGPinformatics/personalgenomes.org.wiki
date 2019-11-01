@@ -1,4 +1,4 @@
-Miscellaneous
+<!-- # Miscellaneous -->
 
 ## Favicon
 
@@ -47,3 +47,11 @@ assets/
 <li><a class="post-link" href="{{ author.url | relative_url }}">{{ author.name }}</a></li>
 
 ## Jekyll Environments
+
+
+## Cool Wiki Markup
+
+> [[Wiki|Home]] ▸ [RC Resources](https://github.com/recursecenter/wiki/wiki#rc-resources) ▸ **Advice on finding housing in New York**
+
+## Include Relative
+https://jekyllrb.com/docs/includes/#including-files-relative-to-another-file

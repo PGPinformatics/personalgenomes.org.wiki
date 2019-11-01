@@ -1,4 +1,4 @@
-# Liquid Templating
+<!-- # Liquid Templating -->
 
 <!-- MarkdownTOC -->
 
@@ -59,10 +59,14 @@ Filters change the output of a Liquid object. They are used within an output and
 
 Outputs `Hi`. You can learn more about the filters available to Jekyll [Jekyll Docs - Filters](https://jekyllrb.com/docs/liquid/filters/) or [cloudcannon - Jekyll Cheat Sheet](https://learn.cloudcannon.com/jekyll-cheat-sheet/).
 
+One particularly useful filter is the `sort` filter. It's currently used to create the Sidebar Archives on the blog, as well as the category pages
+
 <a id="front-matter-metadata"></a>
 ### Front Matter (Metadata)
 
-Front matter is a snippet of [YAML](http://yaml.org/) which sits between two triple-dashed lines at the top of a file. Front matter is used to set variables for the page, for example:
+Front matter is a snippet of [YAML](http://yaml.org/) which sits between two triple-dashed lines at the top of a file. See the [Front Matter (Metadata)](Front-Matter-(Metadata).md) doc for more info.
+
+Front matter is used to set variables for the page, for example:
 
 ```yaml
 ---
@@ -103,7 +107,7 @@ Stuff about accessing Site Data https://jekyllrb.com/docs/step-by-step/06-data-f
 <a id="collections"></a>
 ## Collections
 
-Similar to Data are collections. These allow you to group similarly related items in their own `_collection` subdirectories. The PGP Global site currently has the following collections:
+Similar to Data are collections. These allow you to group similarly related items in their own `_collection` subdirectories. You can also specify a main `collections_dir`, in order to keep things neat and tidy. The PGP Global site collections can be found in `_collections` and are currently:
 
 * `_authors` - Author pages
 * `_category` - Post Category pages

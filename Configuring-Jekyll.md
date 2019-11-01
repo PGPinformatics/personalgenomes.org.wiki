@@ -1,4 +1,4 @@
-## Configuring-Jekyll
+<!-- # Configuring-Jekyll -->
 
 _config.yml layout and options
 

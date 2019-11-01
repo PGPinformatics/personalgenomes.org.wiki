@@ -1,4 +1,4 @@
-# Installation & Setup
+<!-- # Installation & Setup -->
 
 These instructions are being adadpted from the GET Conference repo
 

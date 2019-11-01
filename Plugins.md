@@ -1,4 +1,4 @@
-# Jekyll Plugins
+<!-- # Jekyll Plugins -->
 
 Jekyll works with plugins that handle things like Caching, Sitemaps, SEO, Redirection, etc.
 
