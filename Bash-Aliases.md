@@ -68,6 +68,7 @@ alias gctheirs='git checkout --theirs' # checkout remote version of file
 alias gd='git diff'
 alias gdom='git diff master origin/master' # See changes btwn  current branch and master
 alias gdomn='git diff master origin/master --name-only'
+alias gdsgp='git diff staging/gh-pages staging'
 
 alias gf='git fetch' # fetch changes, but don\'t merge into current branch
 alias gfo='git fetch origin master'

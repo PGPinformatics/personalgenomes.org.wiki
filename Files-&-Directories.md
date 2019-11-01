@@ -1,4 +1,4 @@
-# Files and Directories
+<!-- # Files and Directories -->
 
 <!-- MarkdownTOC -->
 
@@ -38,33 +38,38 @@ Posts must be named in `yyyy-mm-dd-postname.md` format (otherwise Jekyll will ig
 <a id="directories-list"></a>
 ## Directories List
 
-As of 10/30/19 the directory structure is as follows:
+As of 10/31/19 the directory structure is as follows:
 
 ```bash
-├── assets
+├── _collections
+│   ├── _authors
+│   ├── _category
+│   ├── _news
+│   ├── _projects
+│   └── _social-links
 ├── _data
 ├── _drafts
 ├── _includes
 ├── _layouts
-├── _news
+├── _plugins
 ├── _posts
 ├── _sass
 │   └── partials
 ├── _site
-│   ├── about
-│   ├── assets
-│   │   └── images
-│   ├── blog
-│   ├── contact
-│   ├── docs
-│   ├── news
-│   └── styles
+├── 2012
+├── 2013
+├── 2014
+├── 2015
+├── 2016
 ├── assets
+│   ├── fonts
 │   └── images
 ├── docs
-├── ref
-├── scratch
-└── styles
+├── favicon
+├── scripts
+├── styles
+└── webfonts
+
 
 # Important files
 ├── _config.yml
