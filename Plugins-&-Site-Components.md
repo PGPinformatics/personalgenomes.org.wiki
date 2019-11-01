@@ -12,6 +12,8 @@ Jekyll works with plugins that handle things like Caching, Sitemaps, SEO, Redire
   * [Staticman + reCAPTCHA](#staticman--recaptcha)
   * [Form Validation](#form-validation)
 * [Gravatars](#gravatars)
+* [Jekyll SEO Tag](#jekyll-seo-tag)
+* [Simple Jekyll Search](#simple-jekyll-search)
 
 <!-- /MarkdownTOC -->
 
@@ -201,3 +203,102 @@ _includes/sidebar.html:
 </div>
 ```
 
+<a id="jekyll-seo-tag"></a>
+## Jekyll SEO Tag
+
+See [jekyll-seo-tag - Basic Usage ](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md), as well as [jekyll-seo-tag - Advanced Usage](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/advanced-usage.md) for more info
+
+The SEO tag will respect the following YAML front matter if included in a post, page, or document:
+
+* `title` - The title of the post, page, or document
+* `description` - A short description of the page's content
+* `image` - URL to an image associated with the post, page, or document (e.g., /assets/page-pic.jpg)
+* `author` - Page-, post-, or document-specific author information (see Advanced usage)
+* `lang` - Page-, post-, or document-specific language information
+
+Note: Front matter defaults can be used for any of the above values as described in advanced usage with an image example.
+
+<a id="simple-jekyll-search"></a>
+## Simple Jekyll Search
+
+Simple Jekyll Search works via a search script which parses the site data via the info stored in search.json. The script targets a specific page element via ID, and spontaneously generates and outputs the search results.
+
+The HTML code for the Search box looks as follows:
+
+```html
+<div id="search-3" class="widget widget_search">
+  <!-- HTML elements for search -->
+  <h2 class="widget-title">Search</h2>
+
+  <form class="search-form"><input type="text" id="search-input" placeholder="Search blog posts.."></form>
+  <ul class="search-results" id="results-container"></ul>
+
+  <!-- script pointing to jekyll-search.js -->
+  <script src="{{ site.baseurl }}/scripts/search-script.min.js"></script>
+
+  <!-- Configuration -->
+  <script>
+  SimpleJekyllSearch({
+    searchInput: document.getElementById('search-input'),
+    resultsContainer: document.getElementById('results-container'),
+    json: '{{ site.baseurl }}/search.json'
+  })
+  </script>
+</div>
+```
+
+
+Examples of Simple Search's JSON file: The JSON file uses [Liquid](Liquid-Templates.md) to produce the results
+
+Example 1 - Posts Only:
+
+```json
+---
+layout: null
+---
+[
+  {% for post in site.posts %}
+    {
+      "title"    : "{{ post.title | escape }}",
+      "category" : "{{ post.category }}",
+      "tags"     : "{{ post.tags | strip_html | strip_newlines | remove_chars | escape | join: ', ' }}",
+      "url"      : "{{ site.baseurl }}{{ post.url }}",
+      "date"     : "{{ post.date }}",
+      "content"  : "{{ post.content | strip_html | strip_newlines | remove_chars | escape }}"
+    } {% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]
+```
+
+Example 2 - Posts and Pages:
+
+```json
+---
+layout: null
+---
+[
+  {% for post in site.posts %}
+    {
+      "title"    : "{{ post.title | escape }}",
+      "category" : "{{ post.category }}",
+      "tags"     : "{{ post.tags | join: ', ' }}",
+      "url"      : "{{ site.baseurl }}{{ post.url }}",
+      "date"     : "{{ post.date }}",
+      "content"  : "{{ post.content | strip_html | strip_newlines }}"
+    } {% unless forloop.last %},{% endunless %}
+  {% endfor %}
+  ,
+  {% for page in site.pages %}
+   {
+     {% if page.title != nil %}
+        "title"    : "{{ page.title | escape }}",
+        "category" : "{{ page.category }}",
+        "tags"     : "{{ page.tags | join: ', ' }}",
+        "url"      : "{{ site.baseurl }}{{ page.url }}",
+        "date"     : "{{ page.date }}",
+        "content"  : "{{ page.content | strip_html | strip_newlines }}"
+     {% endif %}
+   } {% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]
+```
