@@ -1,5 +1,7 @@
 <!-- # Miscellaneous -->
 
+This is a scratch list of things that are in-progress, will get incorporated into other sections of the docs, or that otherwise don't fit elsewhere.
+
 ## Favicon
 
 Generate and test Favicons using [Real Favicon Generator](https://realfavicongenerator.net/).
@@ -8,18 +10,9 @@ Generate and test Favicons using [Real Favicon Generator](https://realfavicongen
 
 * compress.html layout
 
-## Contact Form
-C:\Users\lunac\jekyll-again\staticman.yml:
-
 ## Other
 
-## Doublecheck
-
-* if Jekyll-Builtins.md will be used for site and page/post variables
-* Gravatars - Note: may of the author files contain the `image` and `src_original` fields. These are unnecessary
-
-## Nav Menu - Mobile Friendly??
-
+* Add docs for mobile-friendly Nav Menu
 
 ## SCSS - Main File & Source Maps & Overrides and Stuff
 
@@ -48,6 +41,7 @@ assets/
 
 ## Jekyll Environments
 
+Add about Production vs Dev vs Other environments
 
 ## Cool Wiki Markup
 

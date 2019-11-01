@@ -12,6 +12,8 @@ The following tools may prove useful when working on the site.
   * Can generate Key Pairs as well
 * [Simple CSS Media Query Generator](https://simplecss.eu/)
   * Mobile First or Desktop First - very diverse set of devices, OS, etc
+* Generate and test Favicons using [Real Favicon Generator](https://realfavicongenerator.net/).
+
 
 ## Cheat Sheets & Snippets
 
