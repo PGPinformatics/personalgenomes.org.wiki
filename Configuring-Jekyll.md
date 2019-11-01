@@ -1,6 +1,6 @@
 <!-- # Configuring-Jekyll -->
 
-_config.yml layout and options
+This is an explanation of the various settings found in _config.yml.
 
 ## General Site Info
 
@@ -152,7 +152,7 @@ defaults:
 ```
 
 
-# Collections
+## Collections
 
 See [Jekyll Docs - Collections]. `output: true` means that the site will generate pages for each item in the collections - perfect for Author or Category pages!!
 
