@@ -2,6 +2,14 @@
 
 These instructions are being adadpted from the GET Conference repo
 
+## Installation & Dependencies
+
+This website requires you to have the following installed:
+
+* Ruby 2.6.3
+* Bundler 2.0
+* Jekyll 3.8.5
+
 ## Setup
 
 Clone Repo & `cd` into repo dir:
