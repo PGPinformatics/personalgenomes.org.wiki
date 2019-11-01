@@ -96,8 +96,8 @@ Notes:
 * `layout` should always be `post`
 * The `date` field doesn't need anything beyond `YYYY-MM-DD`, but otherwise can include the following: `YYYY-MM-DD HH:MM:SS.MS TIMEZONE-OFFSET`
 * `tags` is actually useless in the current implementation of the site. This can be changed if needed, but based on the setup, it seemed redundant
-* `categories` can also be specified as such: [`"Uncatagorized", "PGP", "Etc"`]
-  * If you're unsure what to categorize a new post as, you should set it as `["Uncatagorized"]`. The site isn't currently set up to handle posts with no specified categories. Regardless: [Explicit is better than implicit](https://www.python.org/dev/peps/pep-0020/).
+* `categories` can also be specified as such: [`"Uncategorized", "PGP", "Etc"`]
+  * If you're unsure what to categorize a new post as, you should set it as `["Uncategorized"]`. The site isn't currently set up to handle posts with no specified categories. Regardless: [Explicit is better than implicit](https://www.python.org/dev/peps/pep-0020/).
 * The previously imported posts have a lot of extra data that was created and utilized by WordPress, but not useful in the current implementation. Feel free to ignore it
 
 <a id="post-excerpts--read-more"></a>
