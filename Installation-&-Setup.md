@@ -13,10 +13,21 @@ This website requires you to have the following installed:
 ## Setup
 
 Clone Repo & `cd` into repo dir:
-`git clone https://github.com/pgpglobal/PGPGlobal.git`
+
+```bash
+git clone https://github.com/pgpglobal/PGPGlobal.git
+cd PGPGlobal
+```
 
 If you want to give the folder a different local name:
 `git clone https://github.com/pgpglobal/PGPGlobal.git staging-pgp` (or any other desired name).
+
+Pull and update the _docs submodule:
+
+```bash
+git pull --recurse-submodules
+git submodule update --recursive
+```
 
 ### Automated Setup
 
