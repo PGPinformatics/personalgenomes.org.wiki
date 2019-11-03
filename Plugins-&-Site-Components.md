@@ -24,26 +24,26 @@ GitHub Pages restricts what plugins it will allow to run. While you can run othe
 
 GitHub Pages Default Plugins:
 
-* jekyll-coffeescript
-* jekyll-gist
-* jekyll-github-metadata
-* jekyll-paginate
-* jekyll-relative-links
-* jekyll-optional-front-matter
-* jekyll-readme-index
-* jekyll-default-layout
-* jekyll-titles-from-headings
+* `jekyll-coffeescript`
+* `jekyll-gist`
+* `jekyll-github-metadata`
+* `jekyll-paginate`
+* `jekyll-relative-links`
+* `jekyll-optional-front-matter`
+* `jekyll-readme-index`
+* `jekyll-default-layout`
+* `jekyll-titles-from-headings`
 
 GitHub Pages Optional Plugins:
 
-* jekyll-feed
-* jekyll-redirect-from
-* jekyll-seo-tag
-* jekyll-sitemap
-* jekyll-avatar
-* jemoji
-* jekyll-mentions
-* jekyll-include-cache
+* `jekyll-feed`
+* `jekyll-redirect-from`
+* `jekyll-seo-tag`
+* `jekyll-sitemap`
+* `jekyll-avatar`
+* `jemoji`
+* `jekyll-mentions`
+* `jekyll-include-cache`
 
 <a id="local-development"></a>
 ## Local Development

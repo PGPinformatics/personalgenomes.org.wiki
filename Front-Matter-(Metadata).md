@@ -20,7 +20,7 @@ title: Blogging Like a Hacker
 ---
 ```
 
-Between these triple-dashed lines, you can set predefined variables (see [Jekyll Docs - Front Matter](https://jekyllrb.com/docs/front-matter/) or the [Jekyll - Builtins](Jekyll-Builtins.md) doc for a reference), or create custom ones of your own. These variables will then be available to you to access using Liquid tags both further down in the file and also in any layouts or includes that the page or post in question relies on.
+Between these triple-dashed lines, you can set predefined variables (see [Jekyll Docs - Front Matter](https://jekyllrb.com/docs/front-matter/) or the [Jekyll - Built-In Variables](#jekyll-built-in-variables) doc for a reference), or create custom ones of your own. These variables will then be available to you to access using Liquid tags both further down in the file and also in any layouts or includes that the page or post in question relies on.
 
 <a id="examples"></a>
 ## Examples
@@ -90,16 +90,16 @@ Site wide information + configuration settings from `_config.yml`. For a full li
 ### Page Variables
 Page specific information that can be defined in front matter. Custom variables set via the front matter will be available here. For a full list of site variables, see [Jekyll Docs - Page Variables](https://jekyllrb.com/docs/variables/#page-variables). The following variables have been used throughout the site:
 
-* page.content
-* page.title
-* page.excerpt
-* page.url
-* page.date
-* page.categories
-* page.collection
-* page.name
-* page.next
-* page.prev
+* `page.content`
+* `page.title`
+* `page.excerpt`
+* `page.url`
+* `page.date`
+* `page.categories`
+* `page.collection`
+* `page.name`
+* `page.next`
+* `page.prev`
 
 <a id="other"></a>
 ### Other

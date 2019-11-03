@@ -29,7 +29,7 @@ Here is a list of the main Jekyll commands you'll need in the terminal.
 You can find a full list at [Jekyll Docs - Command Line Usage](https://jekyllrb.com/docs/usage/).
 Note: You should always run these commands using bundler (ex: `bundle exec jekyll serve`)
 
-* `jekyll build` or `jekyll b` - Performs a one off build your site to `./_site` (by default)
+* `jekyll build` or `jekyll b` - Performs a one off build your site to `_site` (by default)
 * `jekyll serve` or `jekyll s` - Builds your site any time a source file changes and serves it locally
 * `jekyll clean` - Removes all generated files: destination folder, metadata file, Sass and Jekyll caches.
 `jekyll help` - Shows help, optionally for a given subcommand, e.g. jekyll help build
@@ -52,9 +52,7 @@ These can make your life easier while you're editing locally
 Note: Running `bundle exec jekyll serve` will trigger an initial site build.
 To skip this, add `--skip-initial-build` to your command (see [Serve Commands](###Serve Commands) for more)
 
-For a full list see here: https://jekyllrb.com/docs/configuration/options/#build-command-options
-
---limit-posts
+For a full list see here: [Jekyll Docs - Configuration - Build Command Options](https://jekyllrb.com/docs/configuration/options/#build-command-options)
 
 <a id="serve-commands"></a>
 ### Serve Commands
@@ -63,11 +61,11 @@ For a full list see here: https://jekyllrb.com/docs/configuration/options/#build
 
 For a full list, see [Jekyll Serve Options](https://jekyllrb.com/docs/configuration/options/#serve-command-options)
 
-* --port
-* --baseurl
-* --limit-posts - You usually ddon't need Jekyll to regenerate every single post each time you press save. This will save you lots of time.
-* --livereload - Reload a page automatically on the browser when its content is edited.
-* --skip-initial-build
+* `--port`
+* `--baseurl`
+* `--limit`-posts - You usually ddon't need Jekyll to regenerate every single post each time you press save. This will save you lots of time.
+* `--livereload` - Reload a page automatically on the browser when its content is edited.
+* `--skip-initial-build`
 
 Usage Examples:
 

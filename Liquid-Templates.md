@@ -100,9 +100,9 @@ In the PGP Global site, the only data file we have is for the nav menu. In the G
 
 The Agendas data uses subfolders. See [Jekyll Docs - Data - Subfolders](https://jekyllrb.com/docs/datafiles/#subfolders) for an overview. Otherwise, see the [GET Conference docs](https://github.com/pgpconference/pgpconference/wiki)
 
-For examples of different nav menu configurations, see [Jekyll Tutorials - Navigation](https://jekyllrb.com/tutorials/navigation/)
+For examples of different nav menu configurations, see [Jekyll Docs Tutorials - Navigation](https://jekyllrb.com/tutorials/navigation/)
 
-Stuff about accessing Site Data https://jekyllrb.com/docs/step-by-step/06-data-files/#data-file-usage
+For more on accessing Site Data, see [Jekyll Docs - Data File Usage](https://jekyllrb.com/docs/step-by-step/06-data-files/#data-file-usage)
 
 <a id="collections"></a>
 ## Collections

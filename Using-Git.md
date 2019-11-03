@@ -56,7 +56,7 @@ Steps:
 1. Type `git checkout master` to return to the main branch
 2. Run `git pull origin master` to get the latest changes from the online repo
 3. Type `git merge branch_name`
-4. If there were no merge conflicts, then you can push to the remote repo via `git push origin master`. Otherwise, see [Solving Merge Conflicts](#merge-conflicts)
+4. If there were no merge conflicts, then you can push to the remote repo via `git push origin master`. Otherwise, see [Solving Merge Conflicts](#solving-merge-conflicts)
 
 If you run into trouble with push to the remote repo, this may involve some not so simple troubleshooting. More to come on that later.
 

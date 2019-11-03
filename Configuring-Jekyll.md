@@ -11,7 +11,7 @@
 
 <!-- /MarkdownTOC -->
 
-This is an explanation of the various settings found in _config.yml.
+This is an explanation of the various settings found in `_config.yml`.
 
 <a id="general-site-info"></a>
 ## General Site Info
