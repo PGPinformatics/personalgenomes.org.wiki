@@ -48,7 +48,7 @@ GitHub Pages Optional Plugins:
 <a id="local-development"></a>
 ## Local Development
 
-FOr local development, you might not want to have all the plugins running, as they may slow things down. Example: there's no reason you'd need `jekyll-feed` or `jekyll-seo-tag` off. A good way to deal with this is to have an untracked secondary config file (see [Using Git](Using-Git.md)).
+FOr local development, you might not want to have all the plugins running, as they may slow things down. Example: there's no reason you'd need `jekyll-feed` or `jekyll-seo-tag` off. A good way to deal with this is to have an untracked secondary config file (see [Using Git](Using-Git)).
 
 I'd recommend setting your local plugins in `config_dev.yml` to the following:
 
@@ -168,9 +168,7 @@ permalink: "/2016/09/23/survey-about-sharing-health-data-online/"
 ---
 ```
 
-2. An Author's file with required metadata
-
-_authors/hopekroog.md:
+2. An Author's file with required metadataauthors/hopekroog.md:
 
 ```yaml
 ---
@@ -206,7 +204,7 @@ _includes/sidebar.html:
 <a id="jekyll-seo-tag"></a>
 ## Jekyll SEO Tag
 
-See [jekyll-seo-tag - Basic Usage ](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md), as well as [jekyll-seo-tag - Advanced Usage](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/advanced-usage.md) for more info
+See [jekyll-seo-tag - Basic Usage ](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage), as well as [jekyll-seo-tag - Advanced Usage](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/advanced-usage.md) for more info
 
 The SEO tag will respect the following YAML front matter if included in a post, page, or document:
 
@@ -248,7 +246,7 @@ The HTML code for the Search box looks as follows:
 ```
 
 
-Examples of Simple Search's JSON file: The JSON file uses [Liquid](Liquid-Templates.md) to produce the results
+Examples of Simple Search's JSON file: The JSON file uses [Liquid](Liquid-Templates) to produce the results
 
 Example 1 - Posts Only:
 

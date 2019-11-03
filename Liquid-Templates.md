@@ -64,7 +64,7 @@ One particularly useful filter is the `sort` filter. It's currently used to crea
 <a id="front-matter-metadata"></a>
 ### Front Matter (Metadata)
 
-Front matter is a snippet of [YAML](http://yaml.org/) which sits between two triple-dashed lines at the top of a file. See the [Front Matter (Metadata)](Front-Matter-(Metadata).md) doc for more info.
+Front matter is a snippet of [YAML](http://yaml.org/) which sits between two triple-dashed lines at the top of a file. See the [Front Matter (Metadata)](Front-Matter-(Metadata)) doc for more info.
 
 Front matter is used to set variables for the page, for example:
 

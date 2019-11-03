@@ -59,7 +59,7 @@ git fetch --all
 3. Create and checkout local staging branch
   `git checkout -b staging`
 4. Tell staging to track Remote staging:gh-pages (note: you must currently be on the staging branch for this to work)
-  `gb -u staging/gh-pages`
+  `git branch -u staging/gh-pages`
 5. Optional: set `push.default` to always have staging push to staging:gh-pages.
 
 ```bash

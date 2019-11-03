@@ -123,7 +123,7 @@ index 00000000..86b8a34f
 +# Create and checkout local staging branch
 +git checkout -b staging
 +# Tell staging to track Remote staging:gh-pages
-+gb -u staging/gh-pages
++git branch -u staging/gh-pages
 +
 +# Pull any changes for the new branch
 +git pull --all
@@ -155,7 +155,7 @@ index 86b8a34f..00000000
 -# Create and checkout local staging branch
 -git checkout -b staging
 -# Tell staging to track Remote staging:gh-pages
--gb -u staging/gh-pages
+-git branch -u staging/gh-pages
 -
 -# Pull any changes for the new branch
 -git pull --all
@@ -196,7 +196,7 @@ git pull --all
 # Create and checkout local staging branch
 git checkout -b staging
 # Tell staging to track Remote staging:gh-pages
-gb -u staging/gh-pages
+git branch -u staging/gh-pages
 
 # Pull any changes for the new branch
 <<<<<<< HEAD
@@ -227,7 +227,7 @@ git pull --all
 # Create and checkout local staging branch
 git checkout -b staging
 # Tell staging to track Remote staging:gh-pages
-gb -u staging/gh-pages
+git branch -u staging/gh-pages
 
 # Pull any changes for the new branch
 git pull
@@ -249,7 +249,7 @@ git pull --all
 # Create and checkout local staging branch
 git checkout -b staging
 # Tell staging to track Remote staging:gh-pages
-gb -u staging/gh-pages
+git branch -u staging/gh-pages
 
 # Pull any changes for the new branch
 git pull --all

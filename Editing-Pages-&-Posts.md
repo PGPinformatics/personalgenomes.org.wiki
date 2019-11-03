@@ -16,7 +16,7 @@
 <a id="markdown-or-html"></a>
 ## Markdown or HTML
 
-Jekyll gives you the option of writing content in either Markdown or HTML. Markdown tends to allow for a simpler writing and editing process. HTML tends to allow for more control. Often you will need to use both, to achieve a desired result. In either case, they can both utilize [Liquid Templating](Liquid-Templates.md).
+Jekyll gives you the option of writing content in either Markdown or HTML. Markdown tends to allow for a simpler writing and editing process. HTML tends to allow for more control. Often you will need to use both, to achieve a desired result. In either case, they can both utilize [Liquid Templating](Liquid-Templates).
 
 If you're unfamiliar with Markdown, checkout this [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet). If you're unfamiliar with HTML try poking around [HTML.com](https://html.com/) or [Tutorialspoint - HTML Tutorial](https://www.tutorialspoint.com/html/index.htm).
 
@@ -31,7 +31,7 @@ There are various methods for editing pages and posts. You can either:
 2. Edit locally with the [Jekyll Admin](jekyll-admin) Graphical Interface
 3. Edit via GitHub (Really not recommended)
 
-See the [Tools](Tools.md) doc for more.
+See the [Tools](Tools) doc for more.
 
 <a id="pages"></a>
 ## Pages

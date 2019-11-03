@@ -72,7 +72,7 @@ redirect_from:
 <a id="jekyll-built-in-variables"></a>
 ## Jekyll Built-In Variables
 
-Jekyll has a variety of built-in variables that you can access when working on the site. As above, these are defined in front matter (or sometimes within [tags](Liquid-Templates.md#tags)). See [Jekyll Docs - Variables](https://jekyllrb.com/docs/variables/) for more info.
+Jekyll has a variety of built-in variables that you can access when working on the site. As above, these are defined in front matter (or sometimes within [tags](Liquid-Templates#tags)). See [Jekyll Docs - Variables](https://jekyllrb.com/docs/variables/) for more info.
 
 <a id="site-variables"></a>
 ### Site Variables
