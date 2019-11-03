@@ -16,7 +16,8 @@
 <!-- /MarkdownTOC -->
 
 
-These instructions are being adadpted from the GET Conference repo
+These instructions are being adadpted from the GET Conference repo. Note: After the initial setup, make sure to get the most up-to-date version of the docs by running `git submodule update --recursive`
+
 
 <a id="installation--dependencies"></a>
 ## Installation & Dependencies
@@ -115,6 +116,8 @@ Whichever branches have been changed will show up here. So in the example above,
 * `origin/master`
 * `origin/gh-pages`
 * `staging/gh-pages`
+
+Most of the time after doing this, you should just be able to `git pull` (`fetch` and `merge` changes). The exception will be if you have changed a file locally and the file has separately been changed on the remote repo. If you run into that, see [Dealing with Merge Conflicts]()
 
 2. Create a branch for the feature you're working on. Ex: if you're working on a post, you might type `git checkout -b abbrev-post-name`. If you're making changes to the menu, you might type `git checkout -b luna-nav-menu` or `nav-menu-fix`, etc.
 3. Once you've made your changes, run `bundle exec jekyll serve` to test it out locally
