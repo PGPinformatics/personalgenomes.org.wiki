@@ -128,4 +128,31 @@ Mechanical Files:
 <a id="sass-styling-the-site"></a>
 ### SASS (Styling the Site)
 
-Under Construction
+Sass lets you use features that don't exist in CSS yet like variables, nesting, mixins, inheritance and other nifty goodies that make writing CSS fun again.
+
+The styles for the site all live in the `_sass` directory, however the main stylesheet for the site is `assets/style.scss`. This is the file that Jekyll will compile into our actual CSS code. The rest of the stylesheets are located under the `_sass/_partials` directory.
+
+At present, this folder contains the following:
+
+```bash
+_sass/
+└── partials
+    ├── _archive.scss
+    ├── _author.scss
+    ├── _base.scss
+    ├── _blog.scss
+    ├── _contact.scss
+    ├── _content-area.scss
+    ├── _home.scss
+    ├── _media.scss
+    ├── _nav.scss
+    ├── _post-footer.scss
+    ├── _privacy-tos.scss
+    ├── _sidebar.scss
+    ├── _structure.scss
+    ├── _syntax-highlighting.scss
+    └── _variables.scss
+```
+
+The main file to be aware of here is `_variables.scss`, as that contains various presets which you can use or expand to make your life easier when styling the site.
+

@@ -11,9 +11,14 @@ Jekyll works with plugins that handle things like Caching, Sitemaps, SEO, Redire
 * [Contact Form](#contact-form)
   * [Staticman + reCAPTCHA](#staticman--recaptcha)
   * [Form Validation](#form-validation)
-* [Gravatars](#gravatars)
 * [Jekyll SEO Tag](#jekyll-seo-tag)
-* [Simple Jekyll Search](#simple-jekyll-search)
+* [Sidebar](#sidebar)
+  * [Gravatars](#gravatars)
+  * [Recent Posts](#recent-posts)
+* [Sidebar Archives](#sidebar-archives)
+  * [Simple Jekyll Search](#simple-jekyll-search)
+  * [Social Media Icons](#social-media-icons)
+* [Prefix-Free](#prefix-free)
 
 <!-- /MarkdownTOC -->
 
@@ -136,8 +141,26 @@ reCaptcha:
 
 Due to the importance of the Form Validation code, I've created a local copy at [_form-validation-tutorial](_form-validation-tutorial)
 
+<a id="jekyll-seo-tag"></a>
+## Jekyll SEO Tag
+
+See [jekyll-seo-tag - Basic Usage ](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage), as well as [jekyll-seo-tag - Advanced Usage](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/advanced-usage.md) for more info
+
+The SEO tag will respect the following YAML front matter if included in a post, page, or document:
+
+* `title` - The title of the post, page, or document
+* `description` - A short description of the page's content
+* `image` - URL to an image associated with the post, page, or document (e.g., /assets/page-pic.jpg)
+* `author` - Page-, post-, or document-specific author information (see Advanced usage)
+* `lang` - Page-, post-, or document-specific language information
+
+Note: Front matter defaults can be used for any of the above values as described in advanced usage with an image example.
+
+<a id="sidebar"></a>
+## Sidebar
+
 <a id="gravatars"></a>
-## Gravatars
+### Gravatars
 
 The Contributors box on the sidebar uses what's known as [Gravatar API](https://en.gravatar.com/site/implement/) (short for Global Avatar). This is a service that Automattic came up with that allows you to grab a user or author's most up-to-date avatar, instead of having to always update it manually.
 
@@ -201,27 +224,64 @@ _includes/sidebar.html:
 </div>
 ```
 
-<a id="jekyll-seo-tag"></a>
-## Jekyll SEO Tag
+<a id="recent-posts"></a>
+### Recent Posts
 
-See [jekyll-seo-tag - Basic Usage ](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage), as well as [jekyll-seo-tag - Advanced Usage](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/advanced-usage.md) for more info
+The Recent Posts widget works through the following code:
 
-The SEO tag will respect the following YAML front matter if included in a post, page, or document:
+```html
+  <div id="recent-posts-2" class="widget widget_recent_entries">
+    <h2 class="widget-title">Recent Posts</h2>
+    <ul>
+      {% assign maxPost = 5 %}
+      {% assign counter = 0 %}
+      {% for post in site.posts | sort:"date" | reverse %}
+      <li>
+        <a href="{{ post.url | absolute_url }}">{{ post.title }}</a>
+      </li>
+      {% assign counter = counter | plus: 1 %}
+      {% if counter == maxPost %}
+      {% break %} {% comment %}exit the for loop{% endcomment %}
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+```
 
-* `title` - The title of the post, page, or document
-* `description` - A short description of the page's content
-* `image` - URL to an image associated with the post, page, or document (e.g., /assets/page-pic.jpg)
-* `author` - Page-, post-, or document-specific author information (see Advanced usage)
-* `lang` - Page-, post-, or document-specific language information
+<a id="sidebar-archives"></a>
+## Sidebar Archives
 
-Note: Front matter defaults can be used for any of the above values as described in advanced usage with an image example.
+The Sidebar Archives code is found in `_includes/sidebar-archives.html` and is as follows:
+
+```html
+{% assign currentYear = site.time | date: "%Y" %}
+{% assign currentMonth = site.time | date: "%B" %}
+
+{% for post in site.posts %}
+  {% assign postYear = post.date | date: "%Y" %}
+  {% assign postMonth = post.date  | date: "%B" %}
+  {% assign postMonthNum = post.date | date: "%m" %}
+
+    {% if forloop.first %}
+      <li> <a href="{{site.baseurl}}/{{ postYear }}/{{ postMonthNum }}">{{ postMonth }} {{ postYear}}</a></li>
+    {% endif %}
+
+    {% if postYear == currentYear and postMonth != currentMonth %}
+      <li> <a href="{{site.baseurl}}/{{ postYear }}/{{ postMonthNum }}">{{ postMonth }} {{ postYear}}</a></li>
+    {% endif %}
+
+  {% assign currentYear = postYear %}
+  {% assign currentMonth = postMonth %}
+
+{% endfor %}
+```
 
 <a id="simple-jekyll-search"></a>
-## Simple Jekyll Search
+### Simple Jekyll Search
 
-Simple Jekyll Search works via a search script which parses the site data via the info stored in search.json. The script targets a specific page element via ID, and spontaneously generates and outputs the search results.
+Simple Jekyll Search works via the `scripts/search-script.js`, which parses the site data via the parameters stored in `search.json`. There are two versions of this file: `search-script.js` and `search-script.min.js`. The former is human-readable, and the latter is what's run on the actual site.
 
-The HTML code for the Search box looks as follows:
+The script targets a specific page element via ID, and spontaneously generates and outputs the search results. On the live site, the minfied version of the script (`_scripts/search-script.min.js`) is loaded instead. The HTML code for the Search box looks as follows:
 
 ```html
 <div id="search-3" class="widget widget_search">
@@ -300,3 +360,51 @@ layout: null
   {% endfor %}
 ]
 ```
+
+<a id="social-media-icons"></a>
+### Social Media Icons
+
+The social media icons on the sidebar work by parsing the metadata in the `collections/_social-links` files.
+
+The HTML & Liquid code from `_includes/sidebar.html` is as follows:
+
+```html
+<div class="thin-sidebar sidebar-right">
+  <ul>
+    {% assign sorted = site.social-links | sort: 'order' %}
+    {% for item in sorted %}
+    <li class="widget widget_media_image {{ item.class }}">
+      <a href="{{ item.link }}"><img src="{{ item.src | prepend: "/assets/images/" | relative_url }}" alt="{{ item.alt }}" width="{{ item.width }}" height="{{ item.height }}"></a>
+      {% endfor %}
+    </li>
+  </ul>
+</div>
+```
+
+The `social-links` files contain the following metadata:
+
+```yaml
+---
+title: bio-weather-map
+alt: BioWeatherMap
+link: http://bioweathermap.org/
+src: bioweathermap_logo_135.jpg
+width: 135px
+height: 47px
+order: 4
+---
+```
+
+<a id="prefix-free"></a>
+## Prefix-Free
+
+A script that lets you use only unprefixed CSS properties everywhere. It works behind the scenes, adding the current browser’s prefix to any CSS code, only when it’s needed.
+
+Including it is as simple as adding a line of code to `_includes/head.html`
+
+```html
+<!-- _includes/head.html - no more CSS Prefixing!! -->
+<script src="{{ "/scripts/prefixfree.min.js" | relative_url }}" type="text/javascript" charset="utf-8" async></script>
+```
+
+See [Github - prefix-free](https://github.com/LeaVerou/prefixfree) docs for more info.

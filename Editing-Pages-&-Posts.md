@@ -9,6 +9,7 @@
   * [Name & Location](#name--location)
   * [Metadata](#metadata)
   * [Post Excerpts & Read More](#post-excerpts--read-more)
+  * [Regenerate Archives](#regenerate-archives)
 * [Authors](#authors)
 
 <!-- /MarkdownTOC -->
@@ -120,6 +121,11 @@ You can pull the post excerpt elsewhere on the site via the `post.excerpt` tag. 
   {% endfor %}
 </ul>
 ```
+
+<a id="regenerate-archives"></a>
+### Regenerate Archives
+
+Anytime you add a new post (or move a post from `_collections/drafts` to `_collections/posts`, please run the Archive Generator plugin by typing `ruby _plugins/curii_archives_generator.rb` from the root directory.
 
 <a id="authors"></a>
 ## Authors
