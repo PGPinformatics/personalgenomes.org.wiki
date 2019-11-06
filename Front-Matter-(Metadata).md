@@ -11,7 +11,7 @@
 
 <!-- /MarkdownTOC -->
 
-Any file that contains a [YAML](https://yaml.org/) [front matter](https://jekyllrb.com/docs/front-matter/)) block will be processed by Jekyll as a special file. The front matter must be the first thing in the file and must take the form of valid YAML set between triple-dashed lines. Here is a basic example:
+Any file that contains a [YAML](https://yaml.org/) [front matter](https://jekyllrb.com/docs/front-matter/) block will be processed by Jekyll as a special file. The front matter must be the first thing in the file and must take the form of valid YAML set between triple-dashed lines. Here is a basic example:
 
 ```yaml
 ---
