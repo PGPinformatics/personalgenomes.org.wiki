@@ -7,6 +7,7 @@
 * [Command-Line-Options](#command-line-options)
   * [Build Commands](#build-commands)
   * [Serve Commands](#serve-commands)
+* [Archive Pages Generation](#archive-pages-generation)
 
 <!-- /MarkdownTOC -->
 
@@ -76,3 +77,8 @@ bundle exec jekyll serve --limit-posts 10 # Only rended 10 of the site's posts
 bundle exec jekyll serve --livereload
 bundle exec jekyll serve --skip-initial-build
 ```
+
+<a id="archive-pages-generation"></a>
+## Archive Pages Generation
+
+Anytime add a new post, please run the Archive Generator plugin by typing `ruby _plugins/curii_archives_generator.rb`
