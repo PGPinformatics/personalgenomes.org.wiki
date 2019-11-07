@@ -3,7 +3,9 @@
 ## Creating & Writing Posts
 
 1. Name your post in the following format: `2016-09-23-survey-about-sharing-health-data-online.html` and save it in `collections/_drafts`. You can either use `.md` for Markdown or `.html` for HTML. You will probably want to use `.md`
+
 2.Once you're done writing the post, move it to `collections/_posts`
+
 3. Once you've moved it, run the archives generator by typing `ruby _plugins/curii_archives_generator.rb`. Note: you must be in the top directory `pgpglobal`. If you run into any errors, or if you edited directly on GitHub, please not this in your commit message.
 
 ### Metadata
@@ -63,9 +65,9 @@ Once you're totally done with all your article writing, and you've generated the
 * Author Page: https://github.com/pgpglobal/staging/tree/staging/collections/_authors
 https://github.com/pgpglobal/staging/tree/staging
 
-**Note**: You must be on the "staging" branch. This has been accounted for in the links already.
+**Note**: You must be on the `staging` branch. This has been accounted for in the above links already.
 
-2. Click create new file, then edit or copy & paste your post into the editor there. Scroll down to the bottom fill out the fields under "Commit New File". Your commit message can be as simple as "My name: finished post 'post_name'". **Note**: Remember to include in your commit message that you didn't regenerate the archive pages.
+2. Click create new file, then edit or copy & paste your post into the editor there. Scroll down to the bottom fill out the fields under `Commit New File`. Your commit message can be as simple as "My name: finished post 'post_name'". **Note**: Remember to include in your commit message that you didn't regenerate the archive pages.
 
 3. Select "Create a new branch" and name it `your-name-finished-post`.  Then click "Propose new file". On the next screen, include any relevant notes, and then click `Create Pull Request`.
 
