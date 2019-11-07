@@ -1,5 +1,14 @@
 <!-- # Useful-Tools -->
 
+<!-- MarkdownTOC -->
+
+* [General Tools](#general-tools)
+* [Cheat Sheets & Snippets](#cheat-sheets--snippets)
+* [Text Editors](#text-editors)
+
+<!-- /MarkdownTOC -->
+
+<a id="general-tools"></a>
 ## General Tools
 
 The following tools may prove useful when working on the site.
@@ -13,14 +22,19 @@ The following tools may prove useful when working on the site.
 * [Simple CSS Media Query Generator](https://simplecss.eu/)
   * Mobile First or Desktop First - very diverse set of devices, OS, etc
 * Generate and test Favicons using [Real Favicon Generator](https://realfavicongenerator.net/).
+* Structured Data
+  * https://search.google.com/structured-data/testing-tool/u/0/#url=https%3A%2F%2Fpgp.lunacodesdesign.com%2F2015%2F03%2F06%2Fvideo-sporty-genomes-are-elite-athletes-born-or-made%2F
+  * http://linter.structured-data.org/?url=https:%2F%2Fpgp.lunacodesdesign.com%2F2015%2F03%2F06%2Fvideo-sporty-genomes-are-elite-athletes-born-or-made%2F
 
 
+<a id="cheat-sheets--snippets"></a>
 ## Cheat Sheets & Snippets
 
 * [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 * [Jekyll & Liquid Cheatsheet](https://gist.github.com/ryerh/b2fa73829f1b7b1c39988f09a65eb227)
 * [GitHub - mdo/jekyll-snippets](https://github.com/mdo/jekyll-snippets)
 
+<a id="text-editors"></a>
 ## Text Editors
 
 For text editors, if you don't have a preference already, I recommend [Sublime Text](https://www.sublimetext.com/) There are a lot of useful packages for Jekyll Editing:
