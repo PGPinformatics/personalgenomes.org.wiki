@@ -33,6 +33,9 @@ The following tools may prove useful when working on the site.
 * [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 * [Jekyll & Liquid Cheatsheet](https://gist.github.com/ryerh/b2fa73829f1b7b1c39988f09a65eb227)
 * [GitHub - mdo/jekyll-snippets](https://github.com/mdo/jekyll-snippets)
+* [https://web.stanford.edu/group/csp/cs21/htmlcheatsheet.pdf](HTML Cheatsheet)
+* [A Simple Guide to HTML](http://www.simplehtmlguide.com/cheatsheet.php)
+* [Interactive HTML Cheatsheet](https://htmlcheatsheet.com/)
 
 <a id="text-editors"></a>
 ## Text Editors

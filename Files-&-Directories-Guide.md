@@ -16,6 +16,10 @@
 
 Most of these should be pretty self explanatory. You'll notice that many of the files are in Markdown. Jekyll magically builds these files into the html files in the `_site` directory. If you want to exclude a file (say for example the readme or docs files), go to the `exclude` section of `_config.yml`.
 
+**Top Directory**
+
+The top directory will be whatever you named the folder locally or what you see when you go to the [Staging Repo](https://github.com/pgpglobal/staging/tree/staging).
+
 **Data**
 
 Right now the only file in `_data` is `navigation.yml`. This allows you to modify the main nav menu, and could also be used to create additional menus.
