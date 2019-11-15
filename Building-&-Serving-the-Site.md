@@ -13,6 +13,7 @@
 
 The heart of Jekyll is in the command line. Here is some background and some useful options.
 
+**Note:** all of these commands in this doc should be run from the top/root directory of the project, unless otherwise noted. Otherwise Jekyll won't know where the config files are, and will spit out a bunch of error messages.
 
 <a id="secondary-config-file"></a>
 ## Secondary Config File
@@ -25,6 +26,8 @@ This is especially useful if you want to disable plugins to speed up your build 
 
 <a id="basic-commands"></a>
 ## Basic Commands
+
+**Note:** all of these commands should be run from the top/root directory of the project. Otherwise Jekyll won't know where the config files are, and will spit out a bunch of error messages.
 
 Here is a list of the main Jekyll commands you'll need in the terminal.
 You can find a full list at [Jekyll Docs - Command Line Usage](https://jekyllrb.com/docs/usage/).
