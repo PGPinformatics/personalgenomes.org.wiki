@@ -40,7 +40,7 @@ jekyll build when you need to generate the site for production.
 You won't really have to worry about using `jekyll build` much though,
 as GitHub Pages will build the site for you.
 
-**Note:** `_config.yml` is not reloaded automatically when using `bundle exec jekyll serve`. You'll need to kill the server process (Ctrl-C on Windows) and then restart it.
+**Note:** `_config.yml` is not reloaded automatically when using `bundle exec jekyll serve`. You'll need to kill the server process (`Ctrl-C` on Linux or Windows, or `Command .` on Mac) and then restart it.
 
 <a id="command-line-options"></a>
 ## Command-Line-Options
