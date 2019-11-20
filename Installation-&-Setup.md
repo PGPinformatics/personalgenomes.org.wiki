@@ -6,13 +6,14 @@
 * [Setup](#setup)
   * [Automated Setup](#automated-setup)
   * [Manual Setup](#manual-setup)
+    * [Update Git's Index](#update-gits-index)
+      * [About Secondary Config Files:](#about-secondary-config-files)
+    * [Sync the Docs and Repos](#sync-the-docs-and-repos)
+    * [Setup Branch Tracking & Push Settings](#setup-branch-tracking--push-settings)
 * [Run the Server](#run-the-server)
 * [Troubleshooting](#troubleshooting)
 
 <!-- /MarkdownTOC -->
-
-Note: After the initial setup, make sure to get the most up-to-date version of the docs by running `git submodule update --recursive`
-
 
 <a id="installation--dependencies"></a>
 ## Installation & Dependencies
@@ -31,7 +32,7 @@ Start by installing Ruby (see https://www.ruby-lang.org/en/documentation/install
 <a id="setup"></a>
 ## Setup
 
-Clone the repo & `cd` into repo's `root` directory dir:
+Clone the repo & `cd` (change directory) into the repo's `root` directory dir:
 
 ```bash
 git clone https://github.com/pgpglobal/PGPGlobal.git
@@ -44,59 +45,87 @@ If you want to give the folder a different local name:
 <a id="automated-setup"></a>
 ### Automated Setup
 
-run setup.sh after cloning the repo `source setup.sh` or `. setup.sh`
+Run `setup.sh` after cloning the repo, by typing `source setup.sh`
 
 <a id="manual-setup"></a>
 ### Manual Setup
 
-**The fast way:** If you want to do this quickly, you can literally copy & paste line by line from the `setup.sh` file in the project's root directory, and everything should work fine.
+**Quick Setup**
 
-**The thorough way:** If you you want an explanation for what you're doing at each step, then follow these instructions:
+If you want to do this quickly, you can literally copy & paste line by line from the `setup.sh` file in the project's root directory, and everything should work fine.
 
-1. **Ignore CNAME and _config_local.yml File**
+**Thorough Setup**
 
-You must run `git update-index --skip-worktree CNAME`. Not doing so will cause havoc between the staging and production sites. You should also run `git update-index --skip-worktree  _config_local.yml`. **Luna: Should I provide further explanation here?**
+<a id="update-gits-index"></a>
+#### Update Git's Index
 
-**About Secondary Config Files:**
+1. Tell git to ignore the `CNAME` and `_config_local.yml` files:
 
-> Sometimes when developing locally you'll want to use a second config file to specify things like the `url`, `baseurl`, `plugins`, `port` number, etc. If so, type `bundle exec jekyll serve --config _config.yml,_config_local.yml` when you [run the server](#run-the-server). Note that there's no space after the comma between `_config.yml,_config_local.yml`
+`git update-index --skip-worktree CNAME`
+
+`git update-index --skip-worktree _config_local.yml`
+
+The CNAME file contains the site's domain info. **Note:** not running `git update-index --skip-worktree CNAME` will cause havoc between the staging and production sites when you make your edits. **You must make sure to run this command**
+
+Running `git update-index --skip-worktree _config_local.yml` allows us to make changes to our secondary config file locally without worrying about git accidentally pushing them to the main repo.
+
+<a id="about-secondary-config-files"></a>
+##### About Secondary Config Files:
+
+> Sometimes when developing locally you'll want to use a second config file to specify things like the `url`, `baseurl`, `plugins`, `port` number, etc. If so, type `bundle exec jekyll serve --config _config.yml,_config_local.yml` when you [run the server](#run-the-server). **Note:** that there's no space after the comma between `_config.yml,_config_local.yml`
 
 > This is especially useful if you want to disable plugins to speed up your build time. Anything you put in your second config file will override the settings in the first.
 
 You can find a full list of configuration settings in the [Configuring Jekyll](Configuring-Jekyll) doc.
 
-If that all sounded like gibberish to you, don't worry about it. Just run the command `git update-index --skip-worktree  _config_local.yml`
+<a id="sync-the-docs-and-repos"></a>
+#### Sync the Docs and Repos
 
-2. Get the latest version of the docs by typing `git submodule update --init`
+2. Get the latest version of the docs by typing `git submodule update --init`.
 
-3. Add the remote `staging` repo and make sure we're in sync.
+3. Add the remote `staging` repo and make sure everything's in sync.
 
 ```bash
 git remote add staging https://github.com/pgpglobal/staging.git
 git fetch --all
 ```
 
-4. Create and checkout our local `staging` branch (where we'll do most of the editing):
-  `git checkout -b staging`
+<a id="setup-branch-tracking--push-settings"></a>
+#### Setup Branch Tracking & Push Settings
 
-5. Tell staging to track Remote `staging:gh-pages` (note: you must currently be on the staging branch for this to work)
-  `git branch -u staging/gh-pages`
+4. Create and checkout our local `staging` branch (where we'll do most of the editing).
 
-6. Set `push.default` to always have our `staging` branch push to `staging:gh-pages`.
+`git checkout -b staging`
+
+5. Tell staging to track the remote `staging:gh-pages` branch.
+
+`git branch -u staging/gh-pages`
+
+**Note:** It's essential to make sure you're on the `staging` branch when you do this. If you're unsure what branch you're on, type `git branch` and make sure you see an asterisk next staging:
+
+```bash
+$ git branch
+  gh-pages
+* staging
+```
+
+6. Set `push.default` to always have our `staging` branch push to `staging:gh-pages`. Now we can simply type `git push` everytime we want to update the remote server.
 
 ```bash
 git config push.default upstream
 ```
 
-**Note:** If you don't do this, then you'll have to deal with this pain every time you want to push changes:
+**Note:** If you don't do this, then you'll have to manually specify every time you want to push changes:
 
 ```bash
 # To push (local) staging to (remote) staging/gh-pages
 git push staging HEAD:gh-pages
 
-# To push (local) staging to (remote) staging/staging
-git push staging HEAD
+# To push (local) gh-pages to (remote) origin/gh-pages
+git push origin HEAD:gh-pages
 ```
+
+That's it - we're all done!
 
 <a id="run-the-server"></a>
 ## Run the Server
@@ -120,12 +149,13 @@ Configuration file: _config_plugins_local.yml
   Server running... press ctrl-c to stop.
 ```
 
-Assuming that went fine, go visit the site in your browser. By default, the address will be `localhost:4000` - so type that into your browser's address bar. **Note:** sometimes on the first run, your browser will return a "This site can't be reached" error. If that happens, just kill the server from your terminal, with `Ctrl-C`, and then run `bundle exec jekyll serve` again.
+Assuming that went fine, go visit the site in your browser. By default, the address will be `localhost:4000` - so type that into your browser's address bar.
+
+**Note:** sometimes on the first run, your browser will return a "This site can't be reached" error. If that happens, just kill the server from your terminal, with `Ctrl-C`, and then run `bundle exec jekyll serve` again.
 
 Assuming everything ran fine, and that the site worked and you've killed it with `Ctrl-C`, then go check out the [Basic Editing](Basic-Editing) doc!
 
 <a id="troubleshooting"></a>
 ## Troubleshooting
 
-On the other hand, if your terminal gave you an error message when you tried to run the server, head over to the [Troubleshooting](Troubleshooting) doc or contact Luna (preferably with a c/p of the error message, or screenshot) to help get it sorted out.
-
+If you ran into errors with any of the above, head over to the [Troubleshooting](Troubleshooting) doc or contact Luna (preferably with a copy/pasted error message, or ascreenshot) to help get it sorted out.
