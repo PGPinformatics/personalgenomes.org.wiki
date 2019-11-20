@@ -1,4 +1,12 @@
+<!-- # Troubleshooting -->
 In progress - will contain more examples.
+
+## Bundler Errors
+
+If you get errors about packages when trying to `jekyll serve` or `jekyll build`, try the following:
+
+1. Make sure you're running `bundle exec jekyll serve` and not just `jekyll serve`
+2. Try running `bundle update`
 
 <a id="troubleshooting---specific-errors"></a>
 ## Troubleshooting - Specific Errors

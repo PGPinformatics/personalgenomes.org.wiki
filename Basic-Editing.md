@@ -2,6 +2,7 @@
 
 <!-- MarkdownTOC -->
 
+* [Basic Workflow Summary](#basic-workflow-summary)
 * [Writing Posts or Pages](#writing-posts-or-pages)
   * [Drafting Posts or Pages](#drafting-posts-or-pages)
   * [Posts Metadata](#posts-metadata)
@@ -19,12 +20,28 @@
 
 Note: If you are editing from the Command Line, make sure you've read the [Installation & Setup](Installation-&-Setup), [Files & Directories Guide](Files-&-Directories-Guide), and [Building & Serving the Site](Building-&-Serving-the-Site) docs.
 
-**Pages vs Posts**
+<a id="basic-workflow-summary"></a>
+## Basic Workflow Summary
 
-A `Post` is any blog post on the site. On the other hand, a `Page` is any of other pages on the site (ex Contact, main Blog page, News, Archive pages, etc).
+**Is this summary helpful??**
+
+The basic gyst of our editing workflow is as follows:
+
+1. Sync up with the remote servers
+2. Work on changes in the `staging` branch (or a sub-branch)
+3. Test our changes locally
+4. Test them remotely on the staging server
+5. Merge the `staging` branch into `gh-pages`
+6. Test the changes locally again
+7. Push them to the production site
+8. If all looks good, then merge `gh-pages` into master and push to `master` **Note: Debating on the utility of master branch - let's chat about it**
 
 <a id="writing-posts-or-pages"></a>
 ## Writing Posts or Pages
+
+**Pages vs Posts**
+
+A `Post` is any blog post on the site. On the other hand, a `Page` is any of other pages on the site (ex Contact, main Blog page, News, Archive pages, etc).
 
 Jekyll lets you write posts in either Markdown or HTML. You will probably find it easier to write posts in Markdown, unless you are already familiar with HTML. While HTML allows for greater control, it requires greater proficiency. Feel free to consult this [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet), or this [HTML Cheatsheet](https://web.stanford.edu/group/csp/cs21/htmlcheatsheet.pdf).
 

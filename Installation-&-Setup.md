@@ -6,15 +6,10 @@
 * [Setup](#setup)
   * [Automated Setup](#automated-setup)
   * [Manual Setup](#manual-setup)
-* [Editing](#editing)
-  * [Definitions](#definitions)
-  * [Main Workflow](#main-workflow)
-  * [Alternate Workflow](#alternate-workflow)
-  * [Finalize Changes](#finalize-changes)
-* [Incorporate Changes to Production Site](#incorporate-changes-to-production-site)
+* [Run the Server](#run-the-server)
+* [Troubleshooting](#troubleshooting)
 
 <!-- /MarkdownTOC -->
-
 
 Note: After the initial setup, make sure to get the most up-to-date version of the docs by running `git submodule update --recursive`
 
@@ -28,11 +23,20 @@ This website requires you to have the following installed:
 * Bundler 2.0
 * Jekyll 3.8.5
 
+Start by installing Ruby (see https://www.ruby-lang.org/en/documentation/installation/). Once you've sucessfully installed Ruby:
+
+* Install Bundler: `gem install bundler`
+* Install Jekyll: `gem install jekyll bundle`
+
 <a id="setup"></a>
 ## Setup
 
-Clone Repo & `cd` into repo dir:
-`git clone https://github.com/pgpglobal/PGPGlobal.git`
+Clone the repo & `cd` into repo's `root` directory dir:
+
+```bash
+git clone https://github.com/pgpglobal/PGPGlobal.git
+cd PGPGlobal
+```
 
 If you want to give the folder a different local name:
 `git clone https://github.com/pgpglobal/PGPGlobal.git staging-pgp` (or any other desired name - mine is currently `pgpglobal`).
@@ -45,28 +49,46 @@ run setup.sh after cloning the repo `source setup.sh` or `. setup.sh`
 <a id="manual-setup"></a>
 ### Manual Setup
 
-1. **Ignore CNAME File**
+**The fast way:** If you want to do this quickly, you can literally copy & paste line by line from the `setup.sh` file in the project's root directory, and everything should work fine.
 
-You must run `git update-index --skip-worktree CNAME`. Not doing so will cause havoc between the staging and production sites.
+**The thorough way:** If you you want an explanation for what you're doing at each step, then follow these instructions:
 
-2. Add Staging Remote & Fetch
+1. **Ignore CNAME and _config_local.yml File**
+
+You must run `git update-index --skip-worktree CNAME`. Not doing so will cause havoc between the staging and production sites. You should also run `git update-index --skip-worktree  _config_local.yml`. **Luna: Should I provide further explanation here?**
+
+**About Secondary Config Files:**
+
+> Sometimes when developing locally you'll want to use a second config file to specify things like the `url`, `baseurl`, `plugins`, `port` number, etc. If so, type `bundle exec jekyll serve --config _config.yml,_config_local.yml` when you [run the server](#run-the-server). Note that there's no space after the comma between `_config.yml,_config_local.yml`
+
+> This is especially useful if you want to disable plugins to speed up your build time. Anything you put in your second config file will override the settings in the first.
+
+You can find a full list of configuration settings in the [Configuring Jekyll](Configuring-Jekyll) doc.
+
+If that all sounded like gibberish to you, don't worry about it. Just run the command `git update-index --skip-worktree  _config_local.yml`
+
+2. Get the latest version of the docs by typing `git submodule update --init`
+
+3. Add the remote `staging` repo and make sure we're in sync.
 
 ```bash
 git remote add staging https://github.com/pgpglobal/staging.git
 git fetch --all
 ```
 
-3. Create and checkout local staging branch
+4. Create and checkout our local `staging` branch (where we'll do most of the editing):
   `git checkout -b staging`
-4. Tell staging to track Remote staging:gh-pages (note: you must currently be on the staging branch for this to work)
+
+5. Tell staging to track Remote `staging:gh-pages` (note: you must currently be on the staging branch for this to work)
   `git branch -u staging/gh-pages`
-5. Optional: set `push.default` to always have staging push to staging:gh-pages.
+
+6. Set `push.default` to always have our `staging` branch push to `staging:gh-pages`.
 
 ```bash
 git config push.default upstream
 ```
 
-If you don't do this, then you'll have to do the following:
+**Note:** If you don't do this, then you'll have to deal with this pain every time you want to push changes:
 
 ```bash
 # To push (local) staging to (remote) staging/gh-pages
@@ -76,94 +98,34 @@ git push staging HEAD:gh-pages
 git push staging HEAD
 ```
 
-<a id="editing"></a>
-## Editing
+<a id="run-the-server"></a>
+## Run the Server
 
-<a id="definitions"></a>
-### Definitions
+Now that we're all setup, let's make sure that Jekyll's working.
 
-* Origin: the main production repo. This will consist of the `gh-pages` branch (where the files are served from) and the `master` branch (which we're using as a sort of backup).
-* Staging: the staging repo. This will consist of the `gh-pages` branch. Additionally, if someone's working on a post or some other site update, it might have a branch like `luna-post` or `menu-fix`
-* Branch: Basically your own little workspace. You go off and do the work there, and then you integrate it into the main branch
-
-<a id="main-workflow"></a>
-### Main Workflow
-
-Now that we're set up, we can work on the changes locally, push them to staging, and then once all is good, push to the production site.
-
-1. Run `git fetch --all` to get a record of any changes that were made to the branches currently on your local environment. This will show you something like the following:
+In the root directory of the repo, run `bundle exec jekyll serve`. If that's working alright, then you'll see something like this:
 
 ```bash
-Fetching origin
-remote: Enumerating objects: 3, done.
-remote: Counting objects: 100% (3/3), done.
-remote: Compressing objects: 100% (2/2), done.
-remote: Total 3 (delta 1), reused 3 (delta 1), pack-reused 0
-Unpacking objects: 100% (3/3), done.
-
-## Here's the part we're looking for ##
-From https://github.com/pgpglobal/PGPGlobal
-   06e5b6e2..7c70bbb3  master     -> origin/master
-   06e5b6e2..7c70bbb3  gh-pages   -> origin/gh-pages
-Fetching staging
-From https://github.com/pgpglobal/staging
-   8423748e..7c70bbb3  gh-pages   -> staging/gh-pages
-
+Configuration file: _config.yml
+Configuration file: _config_plugins_local.yml
+            Source: C:/Users/lunac/sites/pgpglobal
+       Destination: C:/Users/lunac/sites/pgpglobal/_site
+ Incremental build: disabled. Enable with --incremental
+      Generating...
+       Jekyll Feed: Generating feed for posts
+                    done in 25.261 seconds.
+ Auto-regeneration: enabled for 'C:/Users/lunac/sites/pgpglobal'
+  JekyllAdmin mode: production
+    Server address: http://127.0.0.1:4000
+  Server running... press ctrl-c to stop.
 ```
 
-Whichever branches have been changed will show up here. So in the example above, the following have changed:
+Assuming that went fine, go visit the site in your browser. By default, the address will be `localhost:4000` - so type that into your browser's address bar. **Note:** sometimes on the first run, your browser will return a "This site can't be reached" error. If that happens, just kill the server from your terminal, with `Ctrl-C`, and then run `bundle exec jekyll serve` again.
 
-* `origin/master`
-* `origin/gh-pages`
-* `staging/gh-pages`
+Assuming everything ran fine, and that the site worked and you've killed it with `Ctrl-C`, then go check out the [Basic Editing](Basic-Editing) doc!
 
-Most of the time after doing this, you should just be able to `git pull` (`fetch` and `merge` changes). The exception will be if you have changed a file locally and the file has separately been changed on the remote repo. If you run into that, see [Dealing with Merge Conflicts]()
+<a id="troubleshooting"></a>
+## Troubleshooting
 
-2. Create a branch for the feature you're working on. Ex: if you're working on a post, you might type `git checkout -b abbrev-post-name`. If you're making changes to the menu, you might type `git checkout -b luna-nav-menu` or `nav-menu-fix`, etc.
-3. Once you've made your changes, run `bundle exec jekyll serve` to test it out locally
-4. If everything looks good, then switch to `staging`, merge the new changes, and push to `staging/gh-pages`. Example:
+On the other hand, if your terminal gave you an error message when you tried to run the server, head over to the [Troubleshooting](Troubleshooting) doc or contact Luna (preferably with a c/p of the error message, or screenshot) to help get it sorted out.
 
-```bash
-
-# Let's say we named our branch new-feature
-
-# Go back to the main staging branch
-git checkout -b staging
-
-# Bring in the new changes
-git merge new-feature
-
-# Push the changes to the staging site.
-# If you set push.default earlier, then simply git push
-# Otherwise:
-git push staging HEAD:gh-pages
-```
-
-<a id="alternate-workflow"></a>
-### Alternate Workflow
-
-**Note:** If you think you're going to have multiple people working on new staging features at the same time, and are worried about running into merge conflicts, then instead you can do as follows:
-
-1. Make the new feature branch `git checkout -b new-feature`
-2. Make your changes
-3. Test locally via `bundle exec jekyll serve`
-4. Push the `new-feature` branch to the remote staging repo. Ex: `git push new-feature staging/new-feature`
-5. Sign into the GitHub Repo and make a Pull Request to integrate the new feature into the main branch. You'll need a maintainer to do this.
-
-I think this alternative workflow may ultimately be redundant, as long as everyone is running `git pull` and/or `git fetch` properly
-
-<a id="finalize-changes"></a>
-### Finalize Changes
-
-After everything looks great on the staging site, and you've incorporated everything into the (local) `staging` branch, then push those changes to the (remote) `staging/master` branch. This serves as a backup, so that if something gets messed up later with the `gh-pages` branch, we have a stable working version of the site.
-
-<a id="incorporate-changes-to-production-site"></a>
-## Incorporate Changes to Production Site
-
-1. Return to your (local) master branch `git checkout master`
-2. Merge the changes from the staging site `git merge staging`
-3. Test that the changes are working correctly via `bundle exec jekyll serve`
-4. If everything's working correctly then `git push origin master`, and setup a pull request on GitHub
-5. The project maintainer can then pull those changes into the (remote) `master` branch, and once that's ready can push them to the `gh-pages`.
-
-If you want to make this less redundant, then people can simply do `git push origin master` and the maintainer can `git pull origin master`, make sure everything's working fine and then `git push origin gh-pages`

@@ -2,7 +2,7 @@
 
 <!-- MarkdownTOC -->
 
-* [Updating the CNAME Index](#updating-the-cname-index)
+* [Safeguard the CNAME and Secondary Config Files](#safeguard-the-cname-and-secondary-config-files)
 * [Keeping Up-To-Date](#keeping-up-to-date)
 * [Branching](#branching)
   * [Staging](#staging)
@@ -17,8 +17,8 @@
 
 This guide contains essential information about how to use Git when working on the site.
 
-<a id="updating-the-cname-index"></a>
-## Updating the CNAME Index
+<a id="safeguard-the-cname-and-secondary-config-files"></a>
+## Safeguard the CNAME and Secondary Config Files
 
 As mentioned elsewhere, it's essential to run `git update-index --skip-worktree CNAME` when you first set up the repo. Not doing so will cause havoc between the staging and production sites.
 
