@@ -18,11 +18,11 @@ The heart of Jekyll is in the command line. Here is some background and some use
 <a id="secondary-config-file"></a>
 ## Secondary Config File
 
-Sometimes when developing locally you'll want to use a second
-config file to specify things like the `url`, `baseurl`, `plugins`, etc.
-If this is the case, simply type `bundle exec jekyll serve --config _config.yml _config_local.yml`, etc as necessary.
+Sometimes when developing locally you'll want to use a second config file to specify things like the `url`, `baseurl`, `plugins`, `port` number, etc. If so, type `bundle exec jekyll serve --config _config.yml,_config_local.yml` when you [run the server](#run-the-server). Note that there's no space after the comma between `_config.yml,_config_local.yml`
 
 This is especially useful if you want to disable plugins to speed up your build time. Anything you put in your second config file will override the settings in the first.
+
+You can find a full list of configuration settings in the [Configuring Jekyll](Configuring-Jekyll) doc.
 
 <a id="basic-commands"></a>
 ## Basic Commands

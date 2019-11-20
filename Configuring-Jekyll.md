@@ -171,6 +171,7 @@ defaults:
 See [Jekyll Docs - Collections]. `output: true` means that the site will generate pages for each item in the collections - perfect for Author or Category pages!!
 
 ```yaml
+collections_dir: collections
 collections:
   authors:
     output: true

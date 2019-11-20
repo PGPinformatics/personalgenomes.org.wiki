@@ -19,11 +19,9 @@ Once you've finished installing and setting up the website on your computer, the
 
 ```bash
 ├── _data
-├── _drafts
 ├── _includes
 ├── _layouts
 ├── _plugins
-├── _posts
 ├── _sass
 │   └── partials
 ├── _site
@@ -37,8 +35,10 @@ Once you've finished installing and setting up the website on your computer, the
 │   └── images
 ├── collections
 │   ├── _authors
+│   ├── _drafts
 │   ├── _category
 │   ├── _news
+│   ├── _posts
 │   ├── _projects
 │   └── _social-links
 ├── docs

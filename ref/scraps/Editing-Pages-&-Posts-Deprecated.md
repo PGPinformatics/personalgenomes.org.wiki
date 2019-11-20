@@ -14,6 +14,8 @@
 
 <!-- /MarkdownTOC -->
 
+**This page is deprecated.** It may have some useful snippets, so I'm included it in `/ref/` for now.
+
 <a id="markdown-or-html"></a>
 ## Markdown or HTML
 
@@ -76,7 +78,7 @@ All blog posts must be in the `_posts` directory (or the `_drafts` directory, if
 <a id="metadata"></a>
 ### Metadata
 
-At a minimum, a blog post needs the `layout` and `title` and `categories ` fields defined in its front matter. Here is a full list of useful metadata variables (with sample values), as of the time of writing:
+At a minimum, a blog post needs the `layout`, `title`, `date`, `categories `, and `author pages` fields defined in its front matter. Here is a full list of useful metadata variables (with sample values), as of the time of writing:
 
 ```yaml
 layout: post
