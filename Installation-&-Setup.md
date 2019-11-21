@@ -15,6 +15,8 @@
 
 <!-- /MarkdownTOC -->
 
+Note: if you are confused by some of the terminology below, feel free to check the [Glossary](Glossary).
+
 <a id="installation--dependencies"></a>
 ## Installation & Dependencies
 
@@ -39,8 +41,13 @@ git clone https://github.com/pgpglobal/PGPGlobal.git
 cd PGPGlobal
 ```
 
-If you want to give the folder a different local name:
-`git clone https://github.com/pgpglobal/PGPGlobal.git staging-pgp` (or any other desired name - mine is currently `pgpglobal`).
+If you want to give the folder a different local name, you can type:
+
+```bash
+# replace staging-pgp with any desired name - mine is currently pgpglobal.
+git clone https://github.com/pgpglobal/PGPGlobal.git staging-pgp
+cd staging-pgp
+```
 
 <a id="automated-setup"></a>
 ### Automated Setup
@@ -52,22 +59,22 @@ Run `setup.sh` after cloning the repo, by typing `source setup.sh`
 
 **Quick Setup**
 
-If you want to do this quickly, you can literally copy & paste line by line from the `setup.sh` file in the project's root directory, and everything should work fine.
+If you want to do this quickly, you can literally copy & paste line by line from the `setup.sh` file (found in the project's top directory), and everything should work fine.
 
 **Thorough Setup**
 
 <a id="update-gits-index"></a>
 #### Update Git's Index
 
-1. Tell git to ignore the `CNAME` and `_config_local.yml` files:
+1. Tell git to ignore changes to the `CNAME` and `_config_local.yml` files:
 
 `git update-index --skip-worktree CNAME`
 
 `git update-index --skip-worktree _config_local.yml`
 
-The CNAME file contains the site's domain info. **Note:** not running `git update-index --skip-worktree CNAME` will cause havoc between the staging and production sites when you make your edits. **You must make sure to run this command**
+The `CNAME` file contains the site's domain info. **Note:** not running `git update-index --skip-worktree CNAME` will cause havoc between the staging and production sites when you make your edits. **You must make sure to run this command**
 
-Running `git update-index --skip-worktree _config_local.yml` allows us to make changes to our secondary config file locally without worrying about git accidentally pushing them to the main repo.
+`_config_local.yml` allows us to make changes to our secondary config file locally without worrying about git accidentally pushing them to the main repo. Running `git update-index --skip-worktree _config_local.yml` allows us to make those changes, without worry about git accidentally uploading them to the remote repo.
 
 <a id="about-secondary-config-files"></a>
 ##### About Secondary Config Files:
@@ -81,9 +88,9 @@ You can find a full list of configuration settings in the [Configuring Jekyll](C
 <a id="sync-the-docs-and-repos"></a>
 #### Sync the Docs and Repos
 
-2. Get the latest version of the docs by typing `git submodule update --init`.
+2. Optional: Get the latest version of the docs by typing `git submodule update --init`. Alternately, you can always find them here https://github.com/pgpglobal/PGPGlobal/wiki/
 
-3. Add the remote `staging` repo and make sure everything's in sync.
+3. Add the remote `staging` repo and make sure everything's in sync:
 
 ```bash
 git remote add staging https://github.com/pgpglobal/staging.git
@@ -93,15 +100,17 @@ git fetch --all
 <a id="setup-branch-tracking--push-settings"></a>
 #### Setup Branch Tracking & Push Settings
 
-4. Create and checkout our local `staging` branch (where we'll do most of the editing).
+4. Create and checkout our local `staging` branch (where we'll do most of the editing):
 
 `git checkout -b staging`
 
-5. Tell staging to track the remote `staging:gh-pages` branch.
+> The `-b` flag tells git to create the new branch. In the future you will only need to type `git checkout staging`, since the branch will already exist.
+
+5. Tell `staging` to track the remote `staging:gh-pages` branch:
 
 `git branch -u staging/gh-pages`
 
-**Note:** It's essential to make sure you're on the `staging` branch when you do this. If you're unsure what branch you're on, type `git branch` and make sure you see an asterisk next staging:
+**Note:** It's essential to make sure you're on the `staging` branch when you do this. If you're unsure what branch you're on, type `git branch` and make sure you see an asterisk next to staging:
 
 ```bash
 $ git branch
@@ -109,28 +118,32 @@ $ git branch
 * staging
 ```
 
-6. Set `push.default` to always have our `staging` branch push to `staging:gh-pages`. Now we can simply type `git push` everytime we want to update the remote server.
+6. Set `push.default` to `upstream` so that our branches always push (upload) our changes to the right repo. (`staging` -> `staging:gh-pages` and `gh-pages` to `origin:gh-pages`).
 
 ```bash
 git config push.default upstream
 ```
 
+Now we can simply type `git push` everytime we want to update the remote server.
+
 **Note:** If you don't do this, then you'll have to manually specify every time you want to push changes:
 
 ```bash
+<a id="to-push-local-staging-to-remote-staginggh-pages"></a>
 # To push (local) staging to (remote) staging/gh-pages
 git push staging HEAD:gh-pages
 
+<a id="to-push-local-gh-pages-to-remote-origingh-pages"></a>
 # To push (local) gh-pages to (remote) origin/gh-pages
 git push origin HEAD:gh-pages
 ```
 
-That's it - we're all done!
+That's it - our setup's all done!
 
 <a id="run-the-server"></a>
 ## Run the Server
 
-Now that we're all setup, let's make sure that Jekyll's working.
+Now that we're all set-up, let's make sure that Jekyll's working.
 
 In the root directory of the repo, run `bundle exec jekyll serve`. If that's working alright, then you'll see something like this:
 
